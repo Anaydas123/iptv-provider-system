@@ -111,6 +111,14 @@ def execute(sql: str, params: Iterable[Any] = ()) -> sqlite3.Cursor:
     return connect().execute(sql, tuple(params))
 
 
+def insert_id(sql: str, params: Iterable[Any] = ()) -> int:
+    """Execute an INSERT ... RETURNING id and return its generated primary key."""
+    row = connect().execute(sql, tuple(params)).fetchone()
+    if row is None:
+        raise RuntimeError("INSERT did not return an id")
+    return int(row["id"])
+
+
 # -------------------------------------------------------------------- schema
 
 SCHEMA = """
