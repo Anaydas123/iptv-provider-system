@@ -21,7 +21,9 @@ def _env_int(name: str, default: int) -> int:
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Where the SQLite database, the secret key and uploaded files live.
+# Where the local SQLite database, the secret key and uploaded files live.
+# DATABASE_URL selects PostgreSQL when configured; SQLite remains the local default.
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip() or None
 DATA_DIR = Path(os.environ.get("IPTV_DATA_DIR", BASE_DIR / "data")).resolve()
 
 # The port the IPTV Room documentation example uses. Change with IPTV_PORT.
