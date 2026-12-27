@@ -46,11 +46,10 @@ def has_admins() -> bool:
 
 
 def create_admin(username: str, password: str) -> int:
-    cursor = db.execute(
-        "INSERT INTO admins(username, password_hash, created_at) VALUES (?, ?, ?)",
+    return db.insert_id(
+        "INSERT INTO admins(username, password_hash, created_at) VALUES (?, ?, ?) RETURNING id",
         (username.strip(), hash_password(password), db.now_iso()),
     )
-    return int(cursor.lastrowid)
 
 
 def authenticate(username: str, password: str):
