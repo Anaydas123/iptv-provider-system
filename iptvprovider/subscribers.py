@@ -58,12 +58,11 @@ def create(name: str, days: int | None, max_devices: int, package_id: int | None
     if days is not None and days > 0:
         expires = db.iso(end_of_day(now + timedelta(days=days)))
     token = token.strip() if token and valid_token(token) and not by_token(token) else new_token()
-    cursor = db.execute(
+    return db.insert_id(
         "INSERT INTO subscribers(token, name, note, contact, status, max_devices, package_id, expires_at, created_at, updated_at) "
-        "VALUES (?, ?, ?, ?, 'active', ?, ?, ?, ?, ?)",
+        "VALUES (?, ?, ?, ?, 'active', ?, ?, ?, ?, ?) RETURNING id",
         (token, name.strip() or "Subscriber", note.strip(), contact.strip(), max(1, int(max_devices)), package_id, expires, db.iso(now), db.iso(now)),
     )
-    return int(cursor.lastrowid)
 
 
 def update(subscriber_id: int, **fields) -> None:
